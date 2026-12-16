@@ -59,6 +59,13 @@ window.addEventListener("load", async () => {
 			.getElementById("next-btn")
 			.toggleAttribute("disabled", i >= embedData.length - 1);
 		document.getElementById("prev-btn").toggleAttribute("disabled", i <= 0);
+
+		document
+			.getElementById("switch-mode-link")
+			.setAttribute(
+				"href",
+				`./ByDay/?date=${encodeURIComponent(embedData[i][3])}`
+			);
 	}
 
 	function moveToIndex(i) {

@@ -4,15 +4,20 @@ body {
 	margin: 0;
 }
 #controls-bar {
-	position: fixed;
+	position: sticky;
 	top: 0;
-	height: 10vh;
+	/* height: 10vh; */
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr;
+	grid-template-rows: min-content;
 	width: 100%;
 	background-color: #f0f0f0;
 }
 
+#middle-section {
+	display: grid;
+	place-items: center;
+}
 #num-display {
 	display: grid;
 	place-items: center;
@@ -24,6 +29,9 @@ body {
 	border: 0;
 	margin: 0;
 }
+#controls-bar > * {
+	min-height: 10vh;
+}
 #the-embed-hole {
-	margin-top: 10vh;
+	/* margin-top: 10vh; */
 }
