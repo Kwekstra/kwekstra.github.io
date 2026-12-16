@@ -2,6 +2,9 @@ window.addEventListener("load", async () => {
 	let activeIndex =
 		(new URLSearchParams(window.location.search).get("index") ?? 1) - 1;
 
+	const nextBtn = document.getElementById("next-btn");
+	const prevBtn = document.getElementById("prev-btn");
+
 	const hole = document.getElementById("the-embed-hole");
 
 	function getEmbedHTML(i) {
@@ -55,10 +58,15 @@ window.addEventListener("load", async () => {
 			`${i + 1}: ${embedData[i][3]}`;
 		activeIndex = i;
 
-		document
-			.getElementById("next-btn")
-			.toggleAttribute("disabled", i >= embedData.length - 1);
-		document.getElementById("prev-btn").toggleAttribute("disabled", i <= 0);
+		nextBtn.toggleAttribute("disabled", i >= embedData.length - 1);
+		prevBtn.toggleAttribute("disabled", i <= 0);
+
+		nextBtn.textContent =
+			i < embedData.length - 1
+				? `Next (${i + 2}: ${embedData[i + 1][3]})`
+				: `Next`;
+		prevBtn.textContent =
+			i > 0 ? `Prev (${i}: ${embedData[i - 1][3]})` : `Prev`;
 
 		document
 			.getElementById("switch-mode-link")

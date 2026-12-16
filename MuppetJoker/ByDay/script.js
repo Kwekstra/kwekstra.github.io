@@ -5,6 +5,9 @@ window.addEventListener("load", async () => {
 
 	const hole = document.getElementById("the-embed-hole");
 
+	const nextBtn = document.getElementById("next-btn");
+	const prevBtn = document.getElementById("prev-btn");
+
 	function getEmbedDiv(i) {
 		const [emb, did, hrf, date] = embedData[i];
 		const div = document.createElement("div");
@@ -39,12 +42,10 @@ window.addEventListener("load", async () => {
 				? embedData[lastPostIndex + 1][3]
 				: null;
 
-		document
-			.getElementById("next-btn")
-			.toggleAttribute("disabled", nextDate == null);
-		document
-			.getElementById("prev-btn")
-			.toggleAttribute("disabled", prevDate == null);
+		nextBtn.toggleAttribute("disabled", nextDate == null);
+		prevBtn.toggleAttribute("disabled", prevDate == null);
+		nextBtn.textContent = nextDate ? `Next (${nextDate})` : "Next";
+		prevBtn.textContent = prevDate ? `Prev (${prevDate})` : "Prev";
 
 		document.getElementById("num-display").textContent = dateStr;
 
