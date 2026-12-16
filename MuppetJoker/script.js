@@ -74,6 +74,7 @@ window.addEventListener("load", async () => {
 				"href",
 				`./ByDay/?date=${encodeURIComponent(embedData[i][3])}`
 			);
+		window.scrollTo({ top: 0 });
 	}
 
 	function moveToIndex(i) {

@@ -54,6 +54,7 @@ window.addEventListener("load", async () => {
 			.setAttribute("href", `../?index=${firstPostIndex + 1}`);
 
 		targetDate = dateStr;
+		window.scrollTo({ top: 0 });
 	}
 
 	function moveToDate(dateStr) {
