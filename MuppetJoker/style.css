@@ -1,0 +1,29 @@
+html,
+body {
+	padding: 0;
+	margin: 0;
+}
+#controls-bar {
+	position: fixed;
+	top: 0;
+	height: 10vh;
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	width: 100%;
+	background-color: #f0f0f0;
+}
+
+#num-display {
+	display: grid;
+	place-items: center;
+}
+
+#controls-bar * {
+	box-sizing: border-box;
+	padding: 0;
+	border: 0;
+	margin: 0;
+}
+#the-embed-hole {
+	margin-top: 10vh;
+}
