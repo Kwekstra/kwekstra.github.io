@@ -2,7 +2,21 @@ html,
 body {
 	padding: 0;
 	margin: 0;
+	height: 100%;
 }
+
+/* credit: https://stackoverflow.com/a/50659635/3697441 */
+body {
+	display: flex;
+	flex-direction: column;
+}
+#content {
+	flex: 1 0 auto;
+}
+footer {
+	flex-shrink: 0;
+}
+
 #controls-bar {
 	position: sticky;
 	top: 0;
@@ -38,7 +52,4 @@ footer {
 }
 #controls-bar > * {
 	min-height: 10vh;
-}
-#the-embed-hole {
-	/* margin-top: 10vh; */
 }
